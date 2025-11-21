@@ -1,0 +1,4020 @@
+{
+	"info": {
+		"_postman_id": "3547b29a-0f1d-4048-a3ba-453029ccddea",
+		"name": "Fablo REST API - Hyperledger Fabric - MEDICAL CASE",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20103502",
+		"_collection_link": "https://server-monitoring.postman.co/workspace/Workshop-Blockchain~a737422f-271b-448c-ab84-35d266115601/collection/20103502-3547b29a-0f1d-4048-a3ba-453029ccddea?action=share&source=collection_link&creator=20103502"
+	},
+	"item": [
+		{
+			"name": "Hospital Organization",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "User Enroll",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const jsonData = pm.response.json();\r",
+											"\r",
+											"// Save access token to collection variable\r",
+											"if (jsonData && jsonData.token) {\r",
+											"    pm.collectionVariables.set(\"bearerTokenHospital\", jsonData.token);\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"id\": \"admin\", \"secret\": \"adminpw\"}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/user/enroll",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"user",
+										"enroll"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "User Identities",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/user/identities",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"user",
+										"identities"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Medical Record Channel",
+					"item": [
+						{
+							"name": "Create New Medical Record",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:createNewRecord\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/invoke/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"invoke",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:createNewRecord\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/invoke/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"invoke",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "217"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"d9-Wi9OeHy102YOarjA6dyqtuBZGvI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:14:53 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"success\": true,\n        \"recordId\": \"MR-001\",\n        \"patientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"timestamp\": \"2025-11-11T05:14:50.452Z\",\n        \"message\": \"Medical record created successfully\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:createNewRecord\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhaliza\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 10mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/invoke/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"invoke",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "217"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"d9-G+xi38L33efFqstZ0ezqcR85+Mo\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:39:31 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"success\": true,\n        \"recordId\": \"MR-002\",\n        \"patientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"timestamp\": \"2025-11-11T05:39:29.070Z\",\n        \"message\": \"Medical record created successfully\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Get Public Record by ID",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"method\": \"MedicalContract:getPublicRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPublicRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "484"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1e4-MbECjdiQItlAPWSQhb1uT7OPEdk\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:52:14 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"patientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"privateDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"recordId\": \"MR-001\",\n        \"timestamp\": \"2025-11-11T05:14:50.452Z\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPublicRecordById\",\r\n    \"args\": [\r\n      \"MR-002\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "484"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1e4-J6sw9GOIfngpVNKUbrZMrC1M/Hg\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:52:30 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"patientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"privateDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"recordId\": \"MR-002\",\n        \"timestamp\": \"2025-11-11T05:39:29.070Z\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Get Private Record by ID",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "215"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"d7-TrPL8oPnXoJqw5ldrVw3gwbgTTU\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:52:47 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"diagnosis\": \"Diabetes Type 2\",\n        \"labResult\": \"HbA1c: 7.2%, Glucose: 180 mg/dL\",\n        \"patientDOB\": \"1990-05-15\",\n        \"patientNIK\": \"3201234567890123\",\n        \"patientName\": \"John Doe\",\n        \"prescription\": \"Metformin 500mg 2x daily\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-002\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "249"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"f9-ObvBu1wuTgiaHYq7KQlkZRIOb9c\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:53:09 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"diagnosis\": \"Hypertension Stage 2\",\n        \"labResult\": \"BP: 160/95 mmHg, Heart Rate: 78 bpm\",\n        \"patientDOB\": \"1985-03-22\",\n        \"patientNIK\": \"3275987654321098\",\n        \"patientName\": \"Siti Nurhaliza\",\n        \"prescription\": \"Lisinopril 10mg daily, Amlodipine 5mg daily\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Get All Public Records",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:getAllPublicRecords\",\r\n  \"args\": []\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify Record Integrity",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1016"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3f8-GMDBp229dxGdmsUs+Q+l/FSArqY\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:27:26 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": true,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": true,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"verifiedAt\": \"2025-11-11T05:27:26.300Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"✅ Data integrity verified - Record is authentic\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - Name Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Do\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1026"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"402-9c5cTLZzdEIKMhi9lm9O/nugDGI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:45:22 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"patientIdentityValid\": false,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"33399cf5dbcb6407afda99b153cef791b8430e5fd48dfd67e991c5ea7960b725\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"1ba8c3cb8bcd4ae8eb1a4f8d7174e8d788f7818a35ce8bf1a4344c902d5fe47f\",\n        \"verifiedAt\": \"2025-11-11T05:45:22.640Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - Diagnosis Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 1\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1025"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"401-4NZr+0qvTkJ854xP1dRsh5zffWE\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:47:04 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"a4465a4f515d44a07a071a5039a1142683fc3f7d20c175f7eb2b604e81b22936\",\n        \"verifiedAt\": \"2025-11-11T05:47:04.507Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhaliza\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 10mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1016"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3f8-vqiodr26ny1fHUCw24vgO1BrhTU\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:55:44 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": true,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": true,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"verifiedAt\": \"2025-11-11T05:55:44.883Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"✅ Data integrity verified - Record is authentic\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - Name Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhalisa\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 10mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1026"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"402-JodTzuWBAhSy2YsCPWcbGPV4syI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:56:51 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": false,\n        \"patientIdentityValid\": false,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"7bb4d21a41eaba60fca7879d13f6f4c565a1e9c4be2a2da22b44ed9ecfd3e15b\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"9861a169a1252664022be07c2a17d9d7ec404d3f16f2be736f2a61f640551781\",\n        \"verifiedAt\": \"2025-11-11T05:56:51.918Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - Prescription Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhaliza\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 5mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1025"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"401-ZFqG/jiNtCK7tvKhbCQnn2ji+0M\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:58:01 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": false,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"9cc9c12831207c271fa8676378395ccb9f4127db91815bccedc2c44e2bfcca20\",\n        \"verifiedAt\": \"2025-11-11T05:58:01.581Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Verify Patient Identity",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "295"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"127-ThhfjaBoUHnpcQ1MMWNv/pdqXrQ\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:50:00 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": true,\n        \"storedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"verifiedAt\": \"2025-11-11T05:50:00.971Z\",\n        \"message\": \"✅ Patient identity verified\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - DOB Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-09-15\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlHospitalOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlHospitalOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "296"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"128-Rulh6NwGZkG9jo/bFn8G9DbrH2s\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:51:05 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"storedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedHash\": \"304d722142665410fb83e44673de9bb41aa5c10d4fa307f444911beb4bc5c215\",\n        \"verifiedAt\": \"2025-11-11T05:51:05.649Z\",\n        \"message\": \"❌ Patient identity mismatch\"\n    }\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Hospital Subsidy Channel",
+					"item": [
+						{
+							"name": "Use Subsidy",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"HospitalSubsidyContract:useSubsidy\",\r\n  \"args\": [\r\n    \"S-001\",\r\n    \"30000000\",\r\n    \"Renovasi Atap Timur\",\r\n    \"2025-001\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlHospitalOrg}}/invoke/hospital-subsidy/hospital-subsidy-chaincode",
+									"host": [
+										"{{baseUrlHospitalOrg}}"
+									],
+									"path": [
+										"invoke",
+										"hospital-subsidy",
+										"hospital-subsidy-chaincode"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{bearerTokenHospital}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Lab Organization",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "User Enroll",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const jsonData = pm.response.json();\r",
+											"\r",
+											"// Save access token to collection variable\r",
+											"if (jsonData && jsonData.token) {\r",
+											"    pm.collectionVariables.set(\"bearerTokenLab\", jsonData.token);\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"id\": \"admin\", \"secret\": \"adminpw\"}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/user/enroll",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"user",
+										"enroll"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "User Identities",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/user/identities",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"user",
+										"identities"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Medical Record Channel",
+					"item": [
+						{
+							"name": "Create New Medical Record",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:createNewRecord\",\r\n  \"args\": [\r\n    \"MR-003\",\r\n    \"Ahmad Susanto\",\r\n    \"3201987654321234\",\r\n    \"2005-07-10\",\r\n    \"Asthma\",\r\n    \"Salbutamol inhaler 2x daily as needed, Fluticasone 100mcg 1x daily\",\r\n    \"FEV1: 78% predicted, No wheezing\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/invoke/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"invoke",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Public Record by ID",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"method\": \"MedicalContract:getPublicRecordById\",\r\n    \"args\": [\r\n      \"MR-003\"\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPublicRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "484"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1e4-MbECjdiQItlAPWSQhb1uT7OPEdk\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:52:14 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"patientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"privateDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"recordId\": \"MR-001\",\n        \"timestamp\": \"2025-11-11T05:14:50.452Z\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPublicRecordById\",\r\n    \"args\": [\r\n      \"MR-002\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "484"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"1e4-J6sw9GOIfngpVNKUbrZMrC1M/Hg\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:52:30 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"patientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"privateDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"recordId\": \"MR-002\",\n        \"timestamp\": \"2025-11-11T05:39:29.070Z\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Get Private Record by ID",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "215"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"d7-TrPL8oPnXoJqw5ldrVw3gwbgTTU\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:52:47 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"diagnosis\": \"Diabetes Type 2\",\n        \"labResult\": \"HbA1c: 7.2%, Glucose: 180 mg/dL\",\n        \"patientDOB\": \"1990-05-15\",\n        \"patientNIK\": \"3201234567890123\",\n        \"patientName\": \"John Doe\",\n        \"prescription\": \"Metformin 500mg 2x daily\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-002\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "249"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"f9-ObvBu1wuTgiaHYq7KQlkZRIOb9c\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:53:09 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"diagnosis\": \"Hypertension Stage 2\",\n        \"labResult\": \"BP: 160/95 mmHg, Heart Rate: 78 bpm\",\n        \"patientDOB\": \"1985-03-22\",\n        \"patientNIK\": \"3275987654321098\",\n        \"patientName\": \"Siti Nurhaliza\",\n        \"prescription\": \"Lisinopril 10mg daily, Amlodipine 5mg daily\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Get All Public Records",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:getAllPublicRecords\",\r\n  \"args\": []\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify Record Integrity",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1016"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3f8-GMDBp229dxGdmsUs+Q+l/FSArqY\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:27:26 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": true,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": true,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"verifiedAt\": \"2025-11-11T05:27:26.300Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"✅ Data integrity verified - Record is authentic\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - Name Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Do\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1026"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"402-9c5cTLZzdEIKMhi9lm9O/nugDGI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:45:22 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"patientIdentityValid\": false,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"33399cf5dbcb6407afda99b153cef791b8430e5fd48dfd67e991c5ea7960b725\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"1ba8c3cb8bcd4ae8eb1a4f8d7174e8d788f7818a35ce8bf1a4344c902d5fe47f\",\n        \"verifiedAt\": \"2025-11-11T05:45:22.640Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - Diagnosis Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 1\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1025"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"401-4NZr+0qvTkJ854xP1dRsh5zffWE\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:47:04 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"a4465a4f515d44a07a071a5039a1142683fc3f7d20c175f7eb2b604e81b22936\",\n        \"verifiedAt\": \"2025-11-11T05:47:04.507Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhaliza\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 10mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1016"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3f8-vqiodr26ny1fHUCw24vgO1BrhTU\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:55:44 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": true,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": true,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"verifiedAt\": \"2025-11-11T05:55:44.883Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"✅ Data integrity verified - Record is authentic\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - Name Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhalisa\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 10mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1026"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"402-JodTzuWBAhSy2YsCPWcbGPV4syI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:56:51 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": false,\n        \"patientIdentityValid\": false,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"7bb4d21a41eaba60fca7879d13f6f4c565a1e9c4be2a2da22b44ed9ecfd3e15b\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"9861a169a1252664022be07c2a17d9d7ec404d3f16f2be736f2a61f640551781\",\n        \"verifiedAt\": \"2025-11-11T05:56:51.918Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - Prescription Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhaliza\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 5mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1025"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"401-ZFqG/jiNtCK7tvKhbCQnn2ji+0M\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:58:01 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": false,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"9cc9c12831207c271fa8676378395ccb9f4127db91815bccedc2c44e2bfcca20\",\n        \"verifiedAt\": \"2025-11-11T05:58:01.581Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Verify Patient Identity",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlLabOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "295"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"127-ThhfjaBoUHnpcQ1MMWNv/pdqXrQ\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:50:00 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": true,\n        \"storedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"verifiedAt\": \"2025-11-11T05:50:00.971Z\",\n        \"message\": \"✅ Patient identity verified\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - DOB Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-09-15\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlLabOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlLabOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "296"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"128-Rulh6NwGZkG9jo/bFn8G9DbrH2s\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:51:05 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"storedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedHash\": \"304d722142665410fb83e44673de9bb41aa5c10d4fa307f444911beb4bc5c215\",\n        \"verifiedAt\": \"2025-11-11T05:51:05.649Z\",\n        \"message\": \"❌ Patient identity mismatch\"\n    }\n}"
+								}
+							]
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{bearerTokenLab}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Dinkes Organization",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "User Enroll",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const jsonData = pm.response.json();\r",
+											"\r",
+											"// Save access token to collection variable\r",
+											"if (jsonData && jsonData.token) {\r",
+											"    pm.collectionVariables.set(\"bearerTokenDinkes\", jsonData.token);\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"id\": \"admin\", \"secret\": \"adminpw\"}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/user/enroll",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"user",
+										"enroll"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "User Identities",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/user/identities",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"user",
+										"identities"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Medical Record Channel",
+					"item": [
+						{
+							"name": "Create New Medical Record (Denied)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:createNewRecord\",\r\n  \"args\": [\r\n    \"MR-004\",\r\n    \"Budi Hartono\",\r\n    \"3202001122334455\",\r\n    \"1960-11-15\",\r\n    \"Coronary Artery Disease\",\r\n    \"Aspirin 100mg daily, Atorvastatin 40mg nightly, Metoprolol 50mg 2x daily\",\r\n    \"Troponin: 0.02 ng/mL, EKG shows ST depression\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/invoke/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"invoke",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Public Record by ID",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"method\": \"MedicalContract:getPublicRecordById\",\r\n    \"args\": [\r\n      \"MR-003\"\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Private Record by ID (Denied)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/query/medical-records/chaincode-medical-node",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"chaincode-medical-node"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-001\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "215"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"d7-TrPL8oPnXoJqw5ldrVw3gwbgTTU\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:52:47 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"diagnosis\": \"Diabetes Type 2\",\n        \"labResult\": \"HbA1c: 7.2%, Glucose: 180 mg/dL\",\n        \"patientDOB\": \"1990-05-15\",\n        \"patientNIK\": \"3201234567890123\",\n        \"patientName\": \"John Doe\",\n        \"prescription\": \"Metformin 500mg 2x daily\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"method\": \"MedicalContract:getPrivateRecordById\",\r\n    \"args\": [\r\n      \"MR-002\"\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "249"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"f9-ObvBu1wuTgiaHYq7KQlkZRIOb9c\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:53:09 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"diagnosis\": \"Hypertension Stage 2\",\n        \"labResult\": \"BP: 160/95 mmHg, Heart Rate: 78 bpm\",\n        \"patientDOB\": \"1985-03-22\",\n        \"patientNIK\": \"3275987654321098\",\n        \"patientName\": \"Siti Nurhaliza\",\n        \"prescription\": \"Lisinopril 10mg daily, Amlodipine 5mg daily\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Get All Public Records",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:getAllPublicRecords\",\r\n  \"args\": []\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify Record Integrity",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1016"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3f8-GMDBp229dxGdmsUs+Q+l/FSArqY\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:27:26 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": true,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": true,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"verifiedAt\": \"2025-11-11T05:27:26.300Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"✅ Data integrity verified - Record is authentic\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - Name Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Do\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 2\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1026"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"402-9c5cTLZzdEIKMhi9lm9O/nugDGI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:45:22 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"patientIdentityValid\": false,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"33399cf5dbcb6407afda99b153cef791b8430e5fd48dfd67e991c5ea7960b725\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"1ba8c3cb8bcd4ae8eb1a4f8d7174e8d788f7818a35ce8bf1a4344c902d5fe47f\",\n        \"verifiedAt\": \"2025-11-11T05:45:22.640Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - Diagnosis Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\",\r\n    \"Diabetes Type 1\",\r\n    \"Metformin 500mg 2x daily\",\r\n    \"HbA1c: 7.2%, Glucose: 180 mg/dL\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1025"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"401-4NZr+0qvTkJ854xP1dRsh5zffWE\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:47:04 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedPatientHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"storedDataHash\": \"d107273aab0b96ab314dbb576663578b974c0b02102f1f5f53d0caaed3b38f6b\",\n        \"calculatedDataHash\": \"a4465a4f515d44a07a071a5039a1142683fc3f7d20c175f7eb2b604e81b22936\",\n        \"verifiedAt\": \"2025-11-11T05:47:04.507Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhaliza\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 10mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1016"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"3f8-vqiodr26ny1fHUCw24vgO1BrhTU\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:55:44 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": true,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": true,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"verifiedAt\": \"2025-11-11T05:55:44.883Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"✅ Data integrity verified - Record is authentic\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - Name Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhalisa\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 10mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1026"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"402-JodTzuWBAhSy2YsCPWcbGPV4syI\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:56:51 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": false,\n        \"patientIdentityValid\": false,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"7bb4d21a41eaba60fca7879d13f6f4c565a1e9c4be2a2da22b44ed9ecfd3e15b\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"9861a169a1252664022be07c2a17d9d7ec404d3f16f2be736f2a61f640551781\",\n        \"verifiedAt\": \"2025-11-11T05:56:51.918Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								},
+								{
+									"name": "Siti Nurhaliza - Prescription Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyRecordIntegrity\",\r\n  \"args\": [\r\n    \"MR-002\",\r\n    \"Siti Nurhaliza\",\r\n    \"3275987654321098\",\r\n    \"1985-03-22\",\r\n    \"Hypertension Stage 2\",\r\n    \"Lisinopril 5mg daily, Amlodipine 5mg daily\",\r\n    \"BP: 160/95 mmHg, Heart Rate: 78 bpm\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "1025"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"401-ZFqG/jiNtCK7tvKhbCQnn2ji+0M\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:58:01 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-002\",\n        \"isValid\": false,\n        \"patientIdentityValid\": true,\n        \"medicalDataValid\": false,\n        \"storedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"calculatedPatientHash\": \"c77180c55094039d26501499e682f9bfae88eaf168f1172fe6ac47b42ea83ef6\",\n        \"storedDataHash\": \"bc22f5c3857f615c28dc02133d8429135bda658c06b6bfba5b3c20f52b014fbd\",\n        \"calculatedDataHash\": \"9cc9c12831207c271fa8676378395ccb9f4127db91815bccedc2c44e2bfcca20\",\n        \"verifiedAt\": \"2025-11-11T05:58:01.581Z\",\n        \"verifiedBy\": {\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"commonName\": \"admin\",\n            \"mspId\": \"HospitalMSP\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\"\n        },\n        \"createdBy\": {\n            \"commonName\": \"admin\",\n            \"displayName\": \"admin (HospitalMSP)\",\n            \"fullDN\": \"x509::/OU=client/CN=admin::/C=US/ST=California/L=San Francisco/O=hospital.example.com/CN=ca.hospital.example.com\",\n            \"mspId\": \"HospitalMSP\",\n            \"organizationUnit\": \"client\"\n        },\n        \"message\": \"❌ Data integrity check failed - Record may be tampered\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Verify Patient Identity",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"query",
+										"medical-records",
+										"medical-records-chaincode"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Jhon Doe - No Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-05-15\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "295"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"127-ThhfjaBoUHnpcQ1MMWNv/pdqXrQ\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:50:00 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": true,\n        \"storedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"verifiedAt\": \"2025-11-11T05:50:00.971Z\",\n        \"message\": \"✅ Patient identity verified\"\n    }\n}"
+								},
+								{
+									"name": "Jhon Doe - DOB Modification",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"method\": \"MedicalContract:verifyPatientIdentity\",\r\n  \"args\": [\r\n    \"MR-001\",\r\n    \"John Doe\",\r\n    \"3201234567890123\",\r\n    \"1990-09-15\"\r\n  ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrlDinkesOrg}}/query/medical-records/medical-records-chaincode",
+											"host": [
+												"{{baseUrlDinkesOrg}}"
+											],
+											"path": [
+												"query",
+												"medical-records",
+												"medical-records-chaincode"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "X-Powered-By",
+											"value": "Express"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-store"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=utf-8"
+										},
+										{
+											"key": "Content-Length",
+											"value": "296"
+										},
+										{
+											"key": "ETag",
+											"value": "W/\"128-Rulh6NwGZkG9jo/bFn8G9DbrH2s\""
+										},
+										{
+											"key": "Date",
+											"value": "Tue, 11 Nov 2025 05:51:05 GMT"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										},
+										{
+											"key": "Keep-Alive",
+											"value": "timeout=5"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"response\": {\n        \"recordId\": \"MR-001\",\n        \"isValid\": false,\n        \"storedHash\": \"f29f1444d20c3d373f297f37ed96cae96c09ea9cf759bd1364dbff77337dd975\",\n        \"calculatedHash\": \"304d722142665410fb83e44673de9bb41aa5c10d4fa307f444911beb4bc5c215\",\n        \"verifiedAt\": \"2025-11-11T05:51:05.649Z\",\n        \"message\": \"❌ Patient identity mismatch\"\n    }\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Hospital Subsidy Channel",
+					"item": [
+						{
+							"name": "Allocate Subsidy",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"HospitalSubsidyContract:allocateSubsidy\",\r\n  \"args\": [\r\n    \"S-001\",\r\n    \"Hasna Medika\",\r\n    \"100000000\",\r\n    \"Renovasi\",\r\n    \"2025\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDinkesOrg}}/invoke/hospital-subsidy/hospital-subsidy-chaincode",
+									"host": [
+										"{{baseUrlDinkesOrg}}"
+									],
+									"path": [
+										"invoke",
+										"hospital-subsidy",
+										"hospital-subsidy-chaincode"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{bearerTokenDinkes}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "DPR Organization",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "User Enroll",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const jsonData = pm.response.json();\r",
+											"\r",
+											"// Save access token to collection variable\r",
+											"if (jsonData && jsonData.token) {\r",
+											"    pm.collectionVariables.set(\"bearerTokenDPR\", jsonData.token);\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"id\": \"admin\", \"secret\": \"adminpw\"}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDPROrg}}/user/enroll",
+									"host": [
+										"{{baseUrlDPROrg}}"
+									],
+									"path": [
+										"user",
+										"enroll"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "User Identities",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDPROrg}}/user/identities",
+									"host": [
+										"{{baseUrlDPROrg}}"
+									],
+									"path": [
+										"user",
+										"identities"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Hospital Subsidy Channel",
+					"item": [
+						{
+							"name": "Get Subsidy",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"method\": \"HospitalSubsidyContract:getSubsidy\",\r\n  \"args\": [\r\n    \"S-001\"\r\n  ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrlDPROrg}}/invoke/hospital-subsidy/hospital-subsidy-chaincode",
+									"host": [
+										"{{baseUrlDPROrg}}"
+									],
+									"path": [
+										"invoke",
+										"hospital-subsidy",
+										"hospital-subsidy-chaincode"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{bearerTokenDPR}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrlHospitalOrg",
+			"value": ""
+		},
+		{
+			"key": "bearerTokenHospital",
+			"value": ""
+		},
+		{
+			"key": "baseUrlLabOrg",
+			"value": ""
+		},
+		{
+			"key": "bearerTokenLab",
+			"value": ""
+		},
+		{
+			"key": "baseUrlDinkesOrg",
+			"value": ""
+		},
+		{
+			"key": "bearerTokenDinkes",
+			"value": ""
+		},
+		{
+			"key": "baseUrlDPROrg",
+			"value": ""
+		},
+		{
+			"key": "bearerTokenDPR",
+			"value": ""
+		}
+	]
+}
